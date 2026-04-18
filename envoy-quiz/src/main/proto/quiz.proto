@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package com.example.grpc.quiz;
+
+import "google/api/annotations.proto";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.quiz";
+
+service QuizService {
+  // GET /quiz/{quiz_id} 요청을 처리합니다.
+  rpc GetQuiz (GetQuizRequest) returns (GetQuizResponse) {
+    option (google.api.http) = {
+      get: "/quiz/{quiz_id}"
+    };
+  }
+}
+
+message GetQuizRequest {
+  string quiz_id = 1;
+}
+
+message GetQuizResponse {
+  string quiz_id = 1;
+  string title = 2;
+  string difficulty = 3;
+}

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.example.grpc.user;
+
+import "google/api/annotations.proto";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.user";
+
+service UserService {
+  rpc GetUser (GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {
+      get: "/user/{user_id}"
+    };
+  }
+}
+
+message GetUserRequest {
+  string user_id = 1;
+}
+
+message GetUserResponse {
+  string user_id = 1;
+  string name = 2;
+  string email = 3;
+}
