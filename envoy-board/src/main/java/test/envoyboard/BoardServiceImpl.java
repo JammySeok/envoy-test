@@ -6,6 +6,14 @@ import com.example.grpc.board.GetPostResponse;
 import io.grpc.stub.StreamObserver;
 import net.devh.boot.grpc.server.service.GrpcService;
 
+/**
+ * Postman으로
+ * GET http://localhost:8080/board/123
+ * header 설정: key(Host):value(board.example.com)
+ *
+ * Json 형식으로 return 잘 오면 성공
+ */
+
 @GrpcService
 public class BoardServiceImpl extends BoardServiceGrpc.BoardServiceImplBase {
     @Override
@@ -13,7 +21,7 @@ public class BoardServiceImpl extends BoardServiceGrpc.BoardServiceImplBase {
         GetPostResponse response = GetPostResponse.newBuilder()
                 .setPostId(request.getPostId())
                 .setTitle("공지사항")
-                .setContent("Envoy gRPC-JSON Transcoder가 성공적으로 연결되었습니다.")
+                .setContent("envoy가 정상적으로 작동됨")
                 .build();
 
         responseObserver.onNext(response);

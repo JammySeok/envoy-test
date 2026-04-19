@@ -21,7 +21,7 @@ static_resources:
               routes:
               - match: { prefix: "/user" }   
                 route: { cluster: user_cluster }
-              - match: { prefix: "/auth/" }   
+              - match: { prefix: "/auth" }   
                 route: { cluster: user_cluster }
 
             # 퀴즈(Quiz) 도메인
